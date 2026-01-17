@@ -1,0 +1,8 @@
+odoo_github/*
+odoo_github
+
+logs
+
+config/*
+!config/odoo.conf
+

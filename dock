@@ -1,0 +1,53 @@
+#!/usr/bin/env sh
+set -e
+
+SERVICE="${ODOO_SERVICE:-odoo}"
+ODOO_BIN="/opt/odoo/odoo-bin"
+
+# Default DB config (can be overridden by env or CLI)
+DEFAULT_DB_HOST="${ODOO_DB_HOST:-db}"
+DEFAULT_DB_USER="${ODOO_DB_USER:-odoo}"
+DEFAULT_DB_PASSWORD="${ODOO_DB_PASSWORD:-odoo}"
+
+# Default Odoo config
+DEFAULT_ODOO_CONFIG="/etc/odoo/odoo.conf"
+
+# Detect TTY (CI-safe)
+if [ -t 1 ]; then
+  TTY="-ti"
+else
+  TTY=""
+fi
+
+# Inject defaults only if user didn't pass them
+ARGS="$*"
+
+case " $ARGS " in
+  *" --db_host="*|*" --db-host="*) DB_HOST_SET=1 ;;
+  *) DB_HOST_SET=0 ;;
+esac
+
+case " $ARGS " in
+  *" --db_user="*|*" --db-user="*) DB_USER_SET=1 ;;
+  *) DB_USER_SET=0 ;;
+esac
+
+case " $ARGS " in
+  *" --db_password="*|*" --db-password="*) DB_PASSWORD_SET=1 ;;
+  *) DB_PASSWORD_SET=0 ;;
+esac
+
+# Detect -c / --config
+case " $ARGS " in
+  *" -c "*|*" --config "*|*" --config="*) ODOO_CONFIG_SET=1 ;;
+  *) ODOO_CONFIG_SET=0 ;;
+esac
+
+set -- "$@"
+
+[ "$DB_HOST_SET" -eq 0 ] && set -- "$@" --db_host="$DEFAULT_DB_HOST"
+[ "$DB_USER_SET" -eq 0 ] && set -- "$@" --db_user="$DEFAULT_DB_USER"
+[ "$DB_PASSWORD_SET" -eq 0 ] && set -- "$@" --db_password="$DEFAULT_DB_PASSWORD"
+[ "$ODOO_CONFIG_SET" -eq 0 ] && set -- "$@" -c "$DEFAULT_ODOO_CONFIG"
+
+exec docker compose exec $TTY "$SERVICE" "$ODOO_BIN" "$@"
