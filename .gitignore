@@ -1,16 +1,11 @@
 prod-backup/
 .env
 
-cli/.venv/
-
 config/*
 !config/odoo.conf.example
 extra_addons/
 logs/
 
 .vscode
-cli/
-dock
 dock-reference
 .env.example
-pyrightconfig.json
