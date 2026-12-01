@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "workspace-dock": {
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/.agents/dock_mcp.js"
+      ],
+      "env": {}
+    }
+  }
+}

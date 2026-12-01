@@ -1,0 +1,44 @@
+version: '3.1'
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    user: root
+    depends_on:
+      db:
+        condition: service_started
+    tty: true
+    ports:
+      - "10017:8069"
+      - "20018:8072" # live chat
+    # network_mode: host
+    volumes:
+      - ./logs:/etc/odoo-logs/ 
+      - ./config:/etc/odoo/ 
+      - ./extra_addons:/mnt
+    environment:
+      - HOST=db
+      - PORT=5432
+      - USER=odoo
+      - PASSWORD=odoo17@2023
+    command: >
+      odoo --dev=all
+  db:
+    image: postgres:16
+    environment:
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo17@2023
+      - POSTGRES_DB=postgres
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    ports:
+      - "5435:5432"
+    volumes:
+      - idl-db:/var/lib/postgresql/data/pgdata # Odoo Kerja
+  mailcatcher:
+    image: dockage/mailcatcher:latest
+    ports:
+     - "1080:1080"
+     - "1025:1025"
+volumes:
+  idl-db:

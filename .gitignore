@@ -1,0 +1,4 @@
+prod-backup/
+config/*
+!config/odoo.conf.example
+extra_addons/
