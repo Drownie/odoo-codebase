@@ -1,5 +1,5 @@
 [submodule "odoo_workspace"]
 	path = odoo_workspace
 	url = git@github.com:odoo/odoo.git
-	branch = 19.0
+	branch = 20.0
 	shallow = true
