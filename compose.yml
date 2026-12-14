@@ -25,7 +25,7 @@ services:
     command: >
       odoo --dev=all
   db:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     environment:
       - POSTGRES_USER=odoo
       - POSTGRES_PASSWORD=odoo17@2023
